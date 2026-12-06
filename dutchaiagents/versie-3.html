@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dutch AI Agents</title>
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('sb');setTimeout(()=>{window.SB_started||document.documentElement.classList.remove('sb')},2500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, exuberant: a swarm, very fast
+   IDEA   a wall of Delft tiles: twelve agents each lay tiles at once, every tile a task done
+   PICTURE the tile wall across the full width of the first screen, laid live by the swarm
+   COLOUR Delft blue field #1f3fa6, tile white, orange #ff6a13 for the one action; lower sections white (night: deep blue)
+   TYPE   Archivo 800 + Inter
+   LAYOUT laptop: title across the top, tile wall full width beneath; phone: title, tiles (4 across), buttons */
+:root{color-scheme:light dark;--blue:#1f3fa6;--deep:#142a75;--tile:#f6f7fb;--or:#ff6a13;--bg:light-dark(#ffffff,#0d1a47);--ink:light-dark(#0f1d4d,#eef1fb);--soft:light-dark(#4b5784,#aeb8de);--line:light-dark(#dfe3f1,#24357a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,72px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px/1 Inter,sans-serif;text-decoration:none;background:var(--or);color:#1a0b00;border:2px solid var(--or)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn:hover{filter:brightness(1.06)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.top{background:var(--blue);color:#fff}
+nav{display:flex;align-items:center;gap:26px;padding:16px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px/1 Archivo,sans-serif;text-decoration:none}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.hero{padding:clamp(20px,3vw,44px) max(5vw,16px) clamp(32px,4vw,56px)}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.hero .lead{font-size:18px;color:#dfe5fb;margin-bottom:20px;max-width:32em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.t{aspect-ratio:1;background:var(--tile);border-radius:6px;position:relative;overflow:hidden;color:var(--blue)}
+.t svg{position:absolute;inset:0;width:100%;height:100%}
+.t b{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:800 clamp(13px,1.2vw,16px)/1 Archivo,sans-serif;color:var(--deep)}
+.t b~svg .core{display:none}
+.t.or{background:var(--or)}
+.t.or b{color:#1a0b00}
+.t.or svg{color:#1a0b00}
+.stamp{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;font-size:15px;color:#dfe5fb}
+.stamp strong{font:800 clamp(20px,2.4vw,28px)/1 Archivo,sans-serif;color:#fff}
+.stamp i{display:flex}.stamp i u{width:12px;height:12px;border-radius:50%;margin-right:-3px;border:2px solid var(--blue)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head p{max-width:30em;color:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.svc article{border:2px solid var(--blue);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.svc article svg{width:56px;height:56px;color:var(--blue)}
+:root[data-theme=dark] .svc article svg{color:#9fb3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc article svg{color:#9fb3ff}}
+.svc p{color:var(--soft);font-size:15px}
+.mid{background:var(--blue);color:#fff}
+.mid .sec-head p{color:#dfe5fb}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.route div{background:var(--deep);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.route small{font:500 14px/1 Inter;color:#ffb488}
+.route p{color:#dfe5fb}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px)}
+.pr ul{list-style:none;margin:0;padding:0}
+.pr li{display:grid;grid-template-columns:minmax(9em,.6fr) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pr li:first-child{border-top:1px solid var(--line)}
+.pr li strong{font:800 19px/1.25 Archivo,sans-serif}
+.pr li span{color:var(--soft)}
+.end{background:var(--blue);color:#fff}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.end p{font-size:18px;margin-top:12px;color:#dfe5fb;max-width:32em}
+footer{padding:26px max(5vw,16px);display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft)}
+footer .logo{color:var(--ink);font-size:16px}
+footer button{margin-left:auto;background:none;border:2px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:0 16px;font:600 14px/1 Inter;cursor:pointer}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.wall{grid-template-columns:repeat(8,minmax(0,1fr))}.wall .t:nth-child(n+17){display:none}}
+@media(max-width:760px){.hero .row{grid-template-columns:minmax(0,1fr)}.pr,.route{grid-template-columns:minmax(0,1fr)}nav ul{display:none}nav .btn{margin-left:auto}.end .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wall .t:nth-child(n+13){display:none}.pr li{grid-template-columns:minmax(0,1fr);gap:4px}footer button{margin-left:0}}
+@media(max-width:600px){nav{gap:12px;flex-wrap:nowrap}nav .btn{padding:0 14px;font-size:14px;white-space:nowrap}.logo{font-size:17px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="corner" fill="currentColor"><path d="M0 0h13a13 13 0 0 1-13 13z"/></g>
+    <g id="petal"><ellipse cx="50" cy="31" rx="6" ry="13" fill="currentColor"/></g>
+    <g id="flower"><use href="#petal"/><use href="#petal" transform="rotate(45 50 50)"/><use href="#petal" transform="rotate(90 50 50)"/><use href="#petal" transform="rotate(135 50 50)"/><use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(225 50 50)"/><use href="#petal" transform="rotate(270 50 50)"/><use href="#petal" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="8" fill="var(--tile)" stroke="currentColor" stroke-width="3"/></g>
+    <g id="star" fill="none" stroke="currentColor" stroke-width="3"><path d="M50 22l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="currentColor"/><circle cx="50" cy="50" r="26"/></g>
+    <g id="mill" fill="currentColor"><path d="M46 52h8l4 30H42z"/><path d="M50 50L30 30l4-4 20 20z"/><path d="M50 50l20-20 4 4-20 20z"/><path d="M50 50L30 70l-4-4 20-20z" opacity=".7"/><path d="M50 50l20 20-4 4-20-20z" opacity=".7"/><circle cx="50" cy="50" r="4"/></g>
+  </defs>
+</svg>
+
+<div class="top">
+  <nav>
+    <a class="logo" href="#" data-b="pop"><svg width="30" height="30" viewBox="0 0 100 100" style="color:#1f3fa6"><rect width="100" height="100" rx="14" fill="#f6f7fb"/><use href="#star"/></svg>Dutch AI Agents</a>
+    <ul>
+      <li><a href="#diensten" data-b="type">Diensten</a></li>
+      <li><a href="#werkwijze" data-b="type">Werkwijze</a></li>
+      <li><a href="#principes" data-b="type">Principes</a></li>
+      <li><a href="#contact" data-b="type">Contact</a></li>
+    </ul>
+    <a class="btn" href="#contact" data-b="pop">Plan een gesprek</a>
+  </nav>
+  <header class="hero">
+    <div class="wrap">
+      <div class="row">
+        <h1 data-b="type">AI-agents die het werk doen dat steeds blijft liggen</h1>
+        <div>
+          <p class="lead" data-b="type">Een team van agents dat je mail leest, documenten verwerkt en je systemen bijwerkt. Tegelijk, snel, en altijd met jouw akkoord.</p>
+          <div class="cta" data-b="pop"><a class="btn" href="#contact">Plan een kennismaking</a><a class="btn ghost" href="#diensten">Wat een agent doet</a></div>
+        </div>
+      </div>
+      <div class="wall" id="wall"></div>
+      <div class="stamp" data-b="box"><i id="dots"></i><strong id="stamp">Gelegd door twaalf agents</strong><span>Elke tegel is een taak die een agent kan oppakken.</span></div>
+    </div>
+  </header>
+</div>
+
+<section class="band" id="diensten">
+  <div class="wrap">
+    <div class="sec-head"><h2>Vier agents om mee te beginnen</h2><p>Elke agent werkt in de systemen die je al gebruikt en vraagt jouw akkoord waar dat nodig is.</p></div>
+    <div class="svc">
+      <article><svg viewBox="0 0 100 100"><use href="#flower"/></svg><h3>Klantenservice-agent</h3><p>Beantwoordt vragen uit mail en chat op basis van jouw kennisbank en zet lastige gevallen door naar een collega.</p></article>
+      <article><svg viewBox="0 0 100 100"><use href="#star"/></svg><h3>Administratie-agent</h3><p>Leest facturen en bonnen, controleert bedragen en zet ze klaar in je boekhoudpakket.</p></article>
+      <article><svg viewBox="0 0 100 100"><use href="#mill"/></svg><h3>Sales-agent</h3><p>Kwalificeert nieuwe leads, vult gegevens aan en zet de opvolging in je CRM.</p></article>
+      <article><svg viewBox="0 0 100 100"><use href="#flower" transform="rotate(22 50 50)"/></svg><h3>Kennis-agent</h3><p>Doorzoekt interne documenten en geeft antwoord met een verwijzing naar de bron.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band mid" id="werkwijze">
+  <div class="wrap">
+    <div class="sec-head"><h2>Klein beginnen, dan opschalen</h2><p>We starten met één proces dat nu veel tijd kost, en breiden uit als het werkt.</p></div>
+    <div class="route">
+      <div><small>Eerst</small><h3>Verkennen</h3><p>Samen kijken we welk werk steeds blijft liggen, hoe het nu gaat en of een agent daar echt helpt.</p></div>
+      <div><small>Dan</small><h3>Bouwen</h3><p>We bouwen de agent op je eigen systemen en testen hem met echte voorbeelden uit je praktijk.</p></div>
+      <div><small>Daarna</small><h3>Live en bijsturen</h3><p>De agent draait mee. Jij keurt goed, wij verbeteren op basis van wat er in de praktijk gebeurt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="principes">
+  <div class="wrap pr">
+    <h2>Snel bouwen, zorgvuldig werken</h2>
+    <ul>
+      <li><strong>Mens in de lus</strong><span>De agent stelt voor, jij keurt goed. Pas als je hem vertrouwt, krijgt hij meer ruimte.</span></li>
+      <li><strong>Jouw systemen</strong><span>Geen nieuw pakket om te leren. De agent werkt in je mail, je CRM en je boekhouding.</span></li>
+      <li><strong>Vooraf gemeten</strong><span>We meten eerst hoeveel tijd het werk nu kost, zodat je straks ziet wat de agent oplevert.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band end" id="contact">
+  <div class="wrap">
+    <div><h2>Welk werk blijft bij jou liggen?</h2><p>Vertel het ons in een gesprek van 30 minuten. Dan zeggen we eerlijk of een agent helpt. Mail naar hallo@dutchaiagents.nl.</p></div>
+    <a class="btn" href="mailto:hallo@dutchaiagents.nl">Plan een gesprek</a>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 100 100" style="color:#1f3fa6"><rect width="100" height="100" rx="14" fill="#f6f7fb"/><use href="#star"/></svg>Dutch AI Agents</a>
+  <span>dutchaiagents.nl</span>
+  <span>Teksten en voorbeelden op deze pagina zijn voorbeeldinhoud.</span>
+  <button type="button" id="again">Bekijk de bouw opnieuw</button>
+</footer>
+
+<script src="engine.js"></script>
+<script>
+{
+  const WORDS = { 1: 'Mail', 4: 'Factuur', 6: 'Lead', 9: 'Offerte', 11: 'Agenda', 14: 'Bon', 17: 'Rapport', 20: 'Vraag', 22: 'Planning' };
+  const MOTIF = ['flower', 'star', 'mill', 'flower', 'star'];
+  const FX = ['pop', 'paint', 'drag', 'pop'];
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const tiles = Array.from({ length: 24 }, (_, i) => {
+    const w = WORDS[i], m = MOTIF[Math.floor(rnd() * MOTIF.length)], rot = Math.floor(rnd() * 4) * 90;
+    const core = w ? `<g transform="translate(50 40) scale(.62) translate(-50 -50)"><use href="#${m}"/></g>` : `<use href="#${m}"/>`;
+    const corners = [0, 90, 180, 270].map(a => `<use href="#corner" transform="rotate(${a} 50 50)"/>`).join('');
+    return `<div class="t${i === 9 ? ' or' : ''}" data-b="${FX[i % FX.length]}">${w ? `<b>${w}</b>` : ''}<svg viewBox="0 0 100 100" aria-hidden="true">${corners}${core}</svg></div>`;
+  });
+  document.getElementById('wall').innerHTML = tiles.join('');
+
+  const COLORS = ['#ff6a13', '#ffffff', '#ffd23f', '#ff7aa8', '#6ff0c0', '#7cc4ff', '#ff6a13', '#ffffff', '#ffd23f', '#ff7aa8', '#6ff0c0', '#7cc4ff'];
+  const NAMES = ['Leest', 'Schrijft', 'Plant', 'Checkt', 'Boekt', 'Mailt', 'Zoekt', 'Rekent', 'Ordent', 'Test', 'Vat samen', 'Belt'];
+  const agents = NAMES.map((n, i) => ({ name: n, color: COLORS[i], ink: '#0f1d4d' }));
+  document.getElementById('dots').innerHTML = COLORS.slice(0, 6).map(c => `<u style="background:${c}"></u>`).join('');
+
+  const stamp = document.getElementById('stamp');
+  const sb = SiteBuilder({
+    speed: 1.5,
+    agents,
+    onDone: r => {
+      if (!r.skipped) stamp.textContent = `Gelegd door ${r.agents} agents in ${(r.ms / 1000).toFixed(1).replace('.', ',')} s`;
+    }
+  });
+  document.getElementById('again').addEventListener('click', () => sb.replay());
+}
+</script>
+</body>
+</html>
